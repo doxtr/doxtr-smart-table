@@ -1,0 +1,189 @@
+/* Styling for doxtr-smart-table (uses doxtr-theme-core CSS variables with fallbacks) */
+
+.doxtr-smart-table-container {
+  margin-block: 1.25rem;
+}
+
+.doxtr-smart-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.doxtr-smart-table-filter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1 1 14rem;
+}
+
+.doxtr-smart-table-filter-label {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  max-width: 24rem;
+}
+
+.doxtr-smart-table-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.doxtr-smart-table-filter-input {
+  width: 100%;
+  padding: 0.38rem 0.65rem;
+  font-size: 0.9rem;
+  color: var(--dd-text, #0f172a);
+  background-color: var(--dd-bg, #ffffff);
+  border: 1px solid var(--dd-border, #cbd5e1);
+  border-radius: 0.35rem;
+}
+
+.doxtr-smart-table-filter-input:focus {
+  outline: 2px solid var(--dd-primary, #183060);
+  outline-offset: 1px;
+}
+
+.doxtr-smart-table-count {
+  font-size: 0.85rem;
+  color: var(--dd-text-muted, #475569);
+  white-space: nowrap;
+}
+
+.doxtr-smart-table-exports {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.doxtr-smart-table-export-label {
+  font-size: 0.85rem;
+  color: var(--dd-text-muted, #475569);
+  font-weight: 600;
+}
+
+a.doxtr-smart-table-export-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--dd-primary, #183060);
+  background-color: var(--dd-surface-alt, #eef2f7);
+  border: 1px solid var(--dd-border, #cbd5e1);
+  border-radius: 0.3rem;
+}
+
+a.doxtr-smart-table-export-btn:hover {
+  background-color: var(--dd-primary, #183060);
+  color: var(--dd-bg, #ffffff);
+  border-color: var(--dd-primary, #183060);
+}
+
+.doxtr-smart-table-scroll {
+  overflow-x: auto;
+  width: 100%;
+}
+
+table.doxtr-smart-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.doxtr-smart-table-sortable thead th {
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  padding-right: 1.5rem;
+}
+
+.doxtr-smart-table-sortable thead th:hover {
+  background-color: var(--dd-surface, #f8fafc);
+}
+
+.doxtr-smart-table-sort-indicator {
+  position: absolute;
+  right: 0.45rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.78em;
+  opacity: 0.65;
+}
+
+.doxtr-smart-table-sortable thead th[aria-sort="ascending"] .doxtr-smart-table-sort-indicator,
+.doxtr-smart-table-sortable thead th[aria-sort="descending"] .doxtr-smart-table-sort-indicator {
+  opacity: 1;
+  color: var(--dd-primary, #183060);
+}
+
+tr.doxtr-smart-table-summary td,
+tr.doxtr-smart-table-summary th {
+  font-weight: 700;
+  border-top: 2px solid var(--dd-primary, #183060);
+  background-color: var(--dd-surface-alt, #eef2f7);
+}
+
+tr.doxtr-smart-table-hidden {
+  display: none;
+}
+
+/* Semantic row and cell tones (with light/dark safe alpha mixing) */
+tr.doxtr-tone-primary > td,
+tr.doxtr-tone-primary > th,
+td.doxtr-tone-primary,
+th.doxtr-tone-primary {
+  background-color: #e8eef8;
+  background-color: color-mix(in srgb, var(--dd-primary, #183060) 14%, var(--dd-bg, #ffffff));
+}
+
+tr.doxtr-tone-secondary > td,
+tr.doxtr-tone-secondary > th,
+td.doxtr-tone-secondary,
+th.doxtr-tone-secondary {
+  background-color: #eaf7fc;
+  background-color: color-mix(in srgb, var(--dd-secondary, #0369a1) 14%, var(--dd-bg, #ffffff));
+}
+
+tr.doxtr-tone-info > td,
+tr.doxtr-tone-info > th,
+td.doxtr-tone-info,
+th.doxtr-tone-info {
+  background-color: #e6f6fc;
+  background-color: color-mix(in srgb, var(--dd-info, #0284c7) 14%, var(--dd-bg, #ffffff));
+}
+
+tr.doxtr-tone-success > td,
+tr.doxtr-tone-success > th,
+td.doxtr-tone-success,
+th.doxtr-tone-success {
+  background-color: #e7f8ee;
+  background-color: color-mix(in srgb, var(--dd-success, #15803d) 15%, var(--dd-bg, #ffffff));
+}
+
+tr.doxtr-tone-warning > td,
+tr.doxtr-tone-warning > th,
+td.doxtr-tone-warning,
+th.doxtr-tone-warning {
+  background-color: #fef3e6;
+  background-color: color-mix(in srgb, var(--dd-warning, #b45309) 16%, var(--dd-bg, #ffffff));
+}
+
+tr.doxtr-tone-danger > td,
+tr.doxtr-tone-danger > th,
+td.doxtr-tone-danger,
+th.doxtr-tone-danger {
+  background-color: #fdeaea;
+  background-color: color-mix(in srgb, var(--dd-danger, #b91c1c) 16%, var(--dd-bg, #ffffff));
+}

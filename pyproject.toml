@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doxtr-smart-table"
+dynamic = ["version"]
+authors = [{ name = "Jens Frey" }]
+description = "Unified Sphinx smart-table extension supporting grid, simple, list, CSV, XLSX, ODS, and FODS tables with formulas, filtering, period resolution, xlinks, theme-core styling, interactive HTML, and multi-format exports."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Framework :: Sphinx :: Extension",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "sphinx>=5.0",
+    "docutils>=0.18",
+    "doxtr-data-core>=0.1.0",
+    "openpyxl>=3.1",
+    "odfpy>=1.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/doxtr/doxtr-smart-table"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "doxtr-xlink",
+    "doxtr-theme-core",
+    "doxtr-pdf-theme-core",
+    "doxtr-html-theme-core",
+    "doxtr-epub-theme-core",
+    "sphinxcontrib-confluencebuilder",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["doxtr_smart_table*"]
+
+[tool.setuptools.package-data]
+doxtr_smart_table = ["static/*.css", "static/*.js"]
+
+[tool.setuptools.dynamic]
+version = { attr = "doxtr_smart_table.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+
+[tool.coverage.run]
+source = ["doxtr_smart_table"]
+omit = ["*/test_*"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
