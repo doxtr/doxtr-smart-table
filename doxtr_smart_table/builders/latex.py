@@ -66,7 +66,7 @@ def _extract_tone_color_name(classes: list[str]) -> str | None:
 class SmartTableLatexPostTransform(SphinxPostTransform):
     """Apply summary-row and semantic-tone cell shading on unwrapped LaTeX tables.
 
-    Tables remain bare ``nodes.table`` elements so ``doxtr-pdf-theme-core``'s
+    Tables remain bare ``nodes.table`` elements so ``doxtr-pdf-layout-core``'s
     table processor, auto-landscape, and ``longtable`` machinery operate untouched.
     """
 

@@ -33,9 +33,9 @@ dev = [
     "pytest-cov>=4.0",
     "doxtr-xlink",
     "doxtr-theme-core",
-    "doxtr-pdf-theme-core",
-    "doxtr-html-theme-core",
-    "doxtr-epub-theme-core",
+    "doxtr-pdf-layout-core",
+    "doxtr-html-layout-core",
+    "doxtr-epub-layout-core",
     "sphinxcontrib-confluencebuilder",
 ]
 

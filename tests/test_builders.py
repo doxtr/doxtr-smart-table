@@ -81,7 +81,7 @@ def test_latex_builder_light_and_dark_with_pdf_theme_core(tmp_path: Path):
         src = _create_builder_project(
             sub,
             extra_conf=(
-                'extensions = ["doxtr_theme_core", "doxtr_pdf_theme_core", "doxtr_smart_table"]\n'
+                'extensions = ["doxtr_theme_core", "doxtr_pdf_layout_core", "doxtr_smart_table"]\n'
                 f"doxtr_dark_mode = {dark_flag}\n"
             ),
         )
@@ -104,7 +104,7 @@ def test_latex_builder_light_and_dark_with_pdf_theme_core(tmp_path: Path):
 def test_epub_builder_static_no_js(tmp_path: Path):
     src = _create_builder_project(
         tmp_path,
-        extra_conf='extensions = ["doxtr_theme_core", "doxtr_epub_theme_core", "doxtr_smart_table"]',
+        extra_conf='extensions = ["doxtr_theme_core", "doxtr_epub_layout_core", "doxtr_smart_table"]',
     )
     out = tmp_path / "out_epub"
     app = SphinxTestApp(buildername="epub", srcdir=src, builddir=out)
