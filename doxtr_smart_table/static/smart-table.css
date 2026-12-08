@@ -46,7 +46,7 @@
   color: var(--dd-text, #0f172a);
   background-color: var(--dd-bg, #ffffff);
   border: 1px solid var(--dd-border, #cbd5e1);
-  border-radius: 0.35rem;
+  border-radius: var(--doxtr-radius-sm, 0.35rem);
 }
 
 .doxtr-smart-table-filter-input:focus {
@@ -83,12 +83,12 @@ a.doxtr-smart-table-export-btn {
   color: var(--dd-primary, #183060);
   background-color: var(--dd-surface-alt, #eef2f7);
   border: 1px solid var(--dd-border, #cbd5e1);
-  border-radius: 0.3rem;
+  border-radius: var(--doxtr-radius-sm, 0.3rem);
 }
 
 a.doxtr-smart-table-export-btn:hover {
   background-color: var(--dd-primary, #183060);
-  color: var(--dd-bg, #ffffff);
+  color: var(--dd-on-primary, var(--dd-bg, #ffffff));
   border-color: var(--dd-primary, #183060);
 }
 

@@ -27,7 +27,7 @@ from .directive import (
 )
 from .exporters import copy_exports_to_outdir
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 logger = logging.getLogger(__name__)
 
